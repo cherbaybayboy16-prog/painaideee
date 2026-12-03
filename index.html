@@ -55,36 +55,108 @@ body{min-height:100vh;background:radial-gradient(ellipse at 75% 15%,#102b50 0,#0
 @media(max-width:1000px){.wrap{padding-left:16px;padding-right:16px}.dashboard-content{padding:10px}}
 @media(max-width:760px){.wrap{padding-top:12px}.dashboard-shell{border-radius:14px}.dashboard-content{padding:10px}.dashboard-content #map{height:340px}}
 @media(max-width:480px){.topbar{padding:9px 12px}.brand{font-size:14px}.brand small{font-size:9px}.actions button{font-size:12px;padding:6px 8px}.actions button:first-child{display:none}.wrap{padding-left:10px;padding-right:10px}.dashboard-shell{padding:5px}.dashboard-top{padding:0 5px}.dashboard-content{padding:8px}.dashboard-content .section{padding:9px}.dashboard-content #map{height:280px}.dashboard-content .forecast{gap:4px}}
+.wrap{max-width:1480px;padding:12px}
+.showcase{grid-template-columns:minmax(0,1fr)}
+.dashboard-shell{border-radius:14px}
+.dashboard-top{height:auto;min-height:44px;padding:5px 12px;gap:12px}
+.app-brand{display:flex;align-items:center;gap:8px;color:#f2f6fd;font-size:14px;font-weight:700;white-space:nowrap}
+.app-brand img{width:25px;height:25px;object-fit:contain}
+.dashboard-top .actions{align-items:center}
+.dashboard-top .actions button{font-size:11px;padding:6px 9px}
+.dashboard-content{padding:10px}
+.app-layout{display:grid;grid-template-columns:minmax(190px,.27fr) minmax(0,.73fr);gap:10px;align-items:start}
+.app-sidebar,.app-main{min-width:0}
+.app-sidebar .searchbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+.app-sidebar .searchbar input{grid-column:1/-1;width:100%;padding:9px;font-size:13px}
+.app-sidebar .searchbar button{min-height:34px;padding:0 8px;font-size:12px}
+.app-sidebar .quick{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px 0 0}
+.app-sidebar .quick span{width:100%;padding:6px 9px;border-radius:6px}
+.app-sidebar .current{display:block;margin:10px 0 0;padding:12px}
+.app-sidebar .eyebrow,.app-sidebar .current-meta{font-size:12px}
+.app-sidebar .temp{font-size:34px}
+.app-sidebar .score{min-width:0;margin-top:12px;padding:9px 10px}
+.app-sidebar .score strong{font-size:22px}
+.app-main .section{margin-top:10px;padding:10px}
+.app-main>.section:first-child{margin-top:0}
+.app-main .section-head{margin-bottom:8px}
+.app-main .section-title{font-size:14px}
+.app-main .section-sub,.app-main .status{font-size:11px}
+.app-main .map-tabs button{font-size:11px;padding:5px 8px}
+.app-main #map{height:clamp(220px,27vw,390px)}
+.data-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(170px,.75fr);gap:0 10px;align-items:start}
+.data-grid .forecast-section{grid-column:1;grid-row:1}
+.data-grid .marine-section{grid-column:2;grid-row:1}
+.data-grid .chart-section{grid-column:1;grid-row:2}
+.data-grid .recommend{grid-column:2;grid-row:2;margin-top:10px;padding:10px;font-size:12px}
+.app-main .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.app-main .metric{padding:8px}
+.app-main .metric span,.app-main .metric small{font-size:10px}
+.app-main .metric strong{font-size:17px}
+.app-main .forecast{gap:5px}
+.app-main .day{padding:8px 3px}
+.app-main .day .icon{font-size:19px}
+.app-main .day b,.app-main .day .range{font-size:11px}
+.app-main .day small{font-size:9px}
+.app-main .chartbox{height:170px}
+.dashboard-footer{padding-top:10px}
+@media(max-width:760px){
+ .wrap{padding:8px}
+ .app-layout{grid-template-columns:minmax(0,1fr)}
+ .app-sidebar{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(140px,.7fr) minmax(220px,1.2fr);gap:8px;align-items:start}
+ .app-sidebar .quick{padding:0}
+ .app-sidebar .current{margin:0}
+ .app-main #map{height:340px}
+ .data-grid{grid-template-columns:minmax(0,1.4fr) minmax(150px,.8fr)}
+}
+@media(max-width:560px){
+ .dashboard-top{align-items:flex-start;flex-direction:column;padding:8px}
+ .dashboard-top .actions{width:100%;flex-wrap:wrap}
+ .dashboard-top .actions button:first-child{display:inline-flex}
+ .app-sidebar{grid-template-columns:minmax(0,1fr)}
+ .app-sidebar .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-sidebar .quick b{grid-column:1/-1}
+ .app-sidebar .current{margin:0}
+ .data-grid{grid-template-columns:minmax(0,1fr)}
+ .data-grid .forecast-section,.data-grid .marine-section,.data-grid .chart-section,.data-grid .recommend{grid-column:1;grid-row:auto}
+ .app-main #map{height:280px}
+ .app-main .section-head{align-items:flex-start;flex-direction:column}
+ .app-main .forecast{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .app-main .day:nth-child(n+5){display:none}
+}
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="brand"><img class="logo" src="เครื่องบิน.png" alt=""><div>ไปไหนดี (PAI NAI DEE) <small>ระบบคาดหมายสภาพอากาศและวางแผนท่องเที่ยวอัจฉริยะ</small></div></div>
- <div class="actions"><button onclick="refreshWeather()">↻ อัปเดตข้อมูล</button><button onclick="window.print()">⇩ พิมพ์ / PDF</button><button onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">ดูแผนที่</button></div>
-</header>
 <main class="wrap">
  <div class="showcase">
   <section class="dashboard-shell" aria-label="แดชบอร์ดสภาพอากาศและแผนที่">
-   <div class="dashboard-top"><span>PAI-NAI-DEE · แผนที่และข้อมูลสภาพอากาศ</span><span>● ข้อมูลสด</span></div>
+   <div class="dashboard-top">
+    <div class="app-brand"><img src="เครื่องบิน.png" alt="">PAI-NAI-DEE (ไปไหนดี)</div>
+    <div class="actions"><button onclick="refreshWeather()">↻ อัปเดตข้อมูล</button><button onclick="window.print()">⇩ พิมพ์ / PDF</button><button onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">ดูแผนที่</button></div>
+   </div>
    <div class="dashboard-content">
- <div class="searchbar">
-  <input id="placeInput" value="เกาะหลีเป๊ะ จังหวัดสตูล" placeholder="ค้นหาสถานที่ท่องเที่ยว เช่น เกาะหลีเป๊ะ ภูเก็ต เชียงใหม่" aria-label="ค้นหาสถานที่">
-  <button class="search" onclick="searchPlace()">⌕ ค้นหา</button><button class="loc" onclick="useMyLocation()">⌖ ตำแหน่งฉัน</button>
- </div>
- <div class="quick"><b>สถานที่แนะนำ</b><span onclick="choose('เกาะหลีเป๊ะ จังหวัดสตูล')">🏝 เกาะหลีเป๊ะ</span><span onclick="choose('ภูเก็ต')">🌴 ภูเก็ต</span><span onclick="choose('เชียงใหม่')">⛰ เชียงใหม่</span><span onclick="choose('เกาะสมุย')">🌊 เกาะสมุย</span><span onclick="choose('กระบี่')">🏖 กระบี่</span></div>
- <section class="current">
+    <div class="app-layout">
+     <aside class="app-sidebar" aria-label="ค้นหาสถานที่และอากาศปัจจุบัน">
+      <div class="searchbar">
+       <input id="placeInput" value="เกาะหลีเป๊ะ จังหวัดสตูล" placeholder="ค้นหาสถานที่ท่องเที่ยว เช่น เกาะหลีเป๊ะ ภูเก็ต เชียงใหม่" aria-label="ค้นหาสถานที่">
+       <button class="search" onclick="searchPlace()">⌕ ค้นหา</button><button class="loc" onclick="useMyLocation()">⌖ ตำแหน่งฉัน</button>
+      </div>
+      <div class="quick"><b>สถานที่แนะนำ</b><span onclick="choose('เกาะหลีเป๊ะ จังหวัดสตูล')">🏝 เกาะหลีเป๊ะ</span><span onclick="choose('ภูเก็ต')">🌴 ภูเก็ต</span><span onclick="choose('เชียงใหม่')">⛰ เชียงใหม่</span><span onclick="choose('เกาะสมุย')">🌊 เกาะสมุย</span><span onclick="choose('กระบี่')">🏖 กระบี่</span></div>
+      <section class="current">
   <div><div class="eyebrow">◉ สภาพอากาศปัจจุบัน · <span id="placeName">เกาะหลีเป๊ะ จังหวัดสตูล</span></div><div class="temp"><span id="temperature">--</span><small id="tempUnit"> °C</small></div><div class="current-meta"><span id="weatherText">กำลังโหลดข้อมูล...</span><br>💧 ความชื้น <span id="humidity">--</span>%　 |　 🌬 ลม <span id="wind">--</span> กม./ชม.　 |　 🌡 รู้สึกเหมือน <span id="feels">--</span>°C</div></div>
-  <div class="score">ความเหมาะสมเบื้องต้น<strong><span id="score">--</span><small> / 100</small></strong><em id="scoreText">รอข้อมูลสภาพอากาศ</em></div>
- </section>
+       <div class="score">ความเหมาะสมเบื้องต้น<strong><span id="score">--</span><small> / 100</small></strong><em id="scoreText">รอข้อมูลสภาพอากาศ</em></div>
+      </section>
+     </aside>
+     <div class="app-main">
  <section class="section">
   <div class="section-head"><div><div class="section-title">🗺 แผนที่สถานที่และสภาพอากาศ</div><div class="section-sub">แผนที่ตำแหน่งสถานที่และชั้นข้อมูลสภาพอากาศ</div></div><div class="map-tabs"><button class="active" onclick="showMap('osm',this)">แผนที่</button><button onclick="showMap('wind',this)">ลม</button><button onclick="showMap('rain',this)">ฝน</button><button onclick="showMap('temp',this)">อุณหภูมิ</button><button onclick="showMap('waves',this)">คลื่น</button></div></div>
   <div id="map"></div><div class="map-note" id="mapNote">แผนที่ © ผู้ร่วมพัฒนาโอเพนสตรีตแมป · เลื่อน/ซูมเพื่อสำรวจพื้นที่ · คลิกปุ่มชั้นข้อมูลเพื่อดูสภาพอากาศ</div>
  </section>
- <section class="section">
+ <div class="data-grid">
+ <section class="section forecast-section">
   <div class="section-head"><div><div class="section-title">🗓 พยากรณ์อากาศล่วงหน้า 7 วัน</div><div class="section-sub">ข้อมูลจาก Open-Meteo Forecast API · เวลาท้องถิ่นของสถานที่</div></div><div class="status" id="forecastStatus">กำลังดึงข้อมูล...</div></div>
   <div class="forecast" id="forecast"><div class="status">กำลังโหลด...</div></div>
  </section>
- <section class="section">
+ <section class="section marine-section">
   <div class="section-head"><div><div class="section-title">🌊 สภาพทะเลและลม</div><div class="section-sub">ข้อมูลคลื่นจาก Open-Meteo Marine API (เมื่อมีข้อมูลครอบคลุมพิกัด)</div></div><div class="status" id="marineStatus">กำลังตรวจสอบ...</div></div>
   <div class="metrics">
    <div class="metric"><span>ความสูงคลื่นโดยประมาณ</span><strong id="wave">-- <small>ม.</small></strong><small id="waveDesc">รอข้อมูล</small></div>
@@ -93,12 +165,14 @@ body{min-height:100vh;background:radial-gradient(ellipse at 75% 15%,#102b50 0,#0
    <div class="metric"><span>ลมสูงสุดรายวัน</span><strong id="windMax">-- <small>กม./ชม.</small></strong><small>พยากรณ์วันนี้</small></div>
   </div>
  </section>
- <section class="section">
+ <section class="section chart-section">
   <div class="section-head"><div><div class="section-title">📈 แนวโน้มอุณหภูมิและปริมาณฝน 7 วัน</div><div class="section-sub">กราฟจากข้อมูลพยากรณ์รายวัน</div></div><div class="source">สีแดง: อุณหภูมิสูงสุด · สีน้ำเงิน: ต่ำสุด · แท่งฟ้า: ฝน (มม.)</div></div>
   <div class="chartbox"><canvas id="weatherChart"></canvas></div>
  </section>
  <div class="recommend"><b>💡 คำแนะนำเพื่อวางแผนท่องเที่ยว</b><br><span id="tipText">กำลังประเมินจากข้อมูลพยากรณ์...</span><br><span class="source">คะแนนเป็นเกณฑ์แนะนำเบื้องต้นที่คำนวณจากฝนและลม ไม่ใช่ประกาศเตือนภัยหรือการรับรองความปลอดภัยในการเดินเรือ โปรดตรวจสอบประกาศจากหน่วยงานทางการก่อนทำกิจกรรมทางทะเล</span></div>
+ </div>
    <div class="dashboard-footer">ข้อมูลอากาศ: Open-Meteo · แผนที่: © OpenStreetMap contributors · แผนที่อากาศ: Windy</div>
+     </div>
    </div>
   </section>
  </div>
