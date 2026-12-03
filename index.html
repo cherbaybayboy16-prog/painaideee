@@ -24,14 +24,49 @@ body{font-size:16px}button{font-size:15px}.brand{font-size:20px}.brand small{fon
 @media(max-width:700px){.topbar{padding:10px 12px}.brand{font-size:16px}.actions button:first-child{display:none}.wrap{padding:0 10px;margin:10px auto}.current{padding:13px}.temp{font-size:29px}.score{min-width:112px;padding:8px}.forecast{grid-template-columns:repeat(4,1fr)}.day:nth-child(n+5){display:none}.section{padding:10px}.section-head{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}#map{height:400px}}
 @media(max-width:700px){.brand{font-size:18px}.searchbar button{font-size:14px}}
 @media(max-width:390px){.searchbar button{padding:0 10px}.loc{display:none}.forecast{gap:4px}}
+body{min-height:100vh;background:radial-gradient(ellipse at 75% 15%,#102b50 0,#071b37 48%,#04142b 100%);color:#edf4ff}
+.topbar{position:relative;background:transparent;border-bottom:1px solid #526985;padding:10px max(16px,calc((100% - 1540px)/2));box-shadow:none}
+.brand{font-size:16px}.logo{border:1px solid #ffffff35}.brand small{font-size:10px;color:#c1d5ef}
+.actions button{background:#ffffff08;border:1px solid #8194ae;border-radius:4px;padding:7px 12px;color:#eaf2ff}
+.actions button:hover{background:#ffffff18}
+.wrap{max-width:1540px;margin:0 auto;padding:24px 24px 32px}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.dashboard-shell{min-width:0;padding:8px;border:1px solid #7386a0;border-radius:20px;background:linear-gradient(145deg,#080d16,#02060d);box-shadow:0 18px 48px #0008}
+.dashboard-top{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#cbd8e9;font-size:10px}
+.dashboard-top span:last-child{color:#7fe0ac}
+.dashboard-content{min-width:0;padding:14px;border-radius:12px;background:#081a31}
+.dashboard-content .quick{color:#c3d2e6}
+.dashboard-content .quick span{background:#132945;border-color:#38516e;color:#e1ebf8}
+.dashboard-content .quick span:hover{border-color:#57a1ff;color:#8dc4ff}
+.dashboard-content .section{background:#102641;border-color:#29425e;color:#edf4ff;box-shadow:none}
+.dashboard-content .section-title{color:#f0f5fc}
+.dashboard-content .section-sub,.dashboard-content .status{color:#a7bad1}
+.dashboard-content .status.ok{color:#65d5a1}.dashboard-content .status.err{color:#ff9292}
+.dashboard-content .map-tabs button{background:#122b49;border-color:#37516f;color:#c9d8e9}
+.dashboard-content .map-tabs button.active{background:#174d87;border-color:#4c95e8;color:#fff}
+.dashboard-content .day,.dashboard-content .metric{background:#122b49;border-color:#2d4868;color:#edf4ff}
+.dashboard-content .day:hover,.dashboard-content .day.selected{background:#183c62;border-color:#55a5ff}
+.dashboard-content .day small,.dashboard-content .metric span,.dashboard-content .metric small{color:#afc0d5}
+.dashboard-content .metric strong{color:#f3f7fc}
+.dashboard-content .recommend{background:#122b49;border-color:#315779;color:#d4e2f2}
+.dashboard-content .recommend b{color:#82bdff}
+.dashboard-content .source,.dashboard-content .map-note{color:#9db1ca}
+.dashboard-footer{padding:14px 4px 2px;color:#8fa4bf;font-size:11px;text-align:center;line-height:1.7}
+@media(max-width:1000px){.wrap{padding-left:16px;padding-right:16px}.dashboard-content{padding:10px}}
+@media(max-width:760px){.wrap{padding-top:12px}.dashboard-shell{border-radius:14px}.dashboard-content{padding:10px}.dashboard-content #map{height:340px}}
+@media(max-width:480px){.topbar{padding:9px 12px}.brand{font-size:14px}.brand small{font-size:9px}.actions button{font-size:12px;padding:6px 8px}.actions button:first-child{display:none}.wrap{padding-left:10px;padding-right:10px}.dashboard-shell{padding:5px}.dashboard-top{padding:0 5px}.dashboard-content{padding:8px}.dashboard-content .section{padding:9px}.dashboard-content #map{height:280px}.dashboard-content .forecast{gap:4px}}
 </style>
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><img class="logo" src="เครื่องบิน.png" alt=""><div>ไปไหนดี (PAI NAI DEE) <small>ระบบคาดหมายสภาพอากาศและวางแผนท่องเที่ยวอัจฉริยะ</small></div></div>
- <div class="actions"><button onclick="refreshWeather()">↻ อัปเดตข้อมูล</button><button onclick="window.print()">⇩ พิมพ์ / PDF</button></div>
+ <div class="actions"><button onclick="refreshWeather()">↻ อัปเดตข้อมูล</button><button onclick="window.print()">⇩ พิมพ์ / PDF</button><button onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">ดูแผนที่</button></div>
 </header>
 <main class="wrap">
+ <div class="showcase">
+  <section class="dashboard-shell" aria-label="แดชบอร์ดสภาพอากาศและแผนที่">
+   <div class="dashboard-top"><span>PAI-NAI-DEE · แผนที่และข้อมูลสภาพอากาศ</span><span>● ข้อมูลสด</span></div>
+   <div class="dashboard-content">
  <div class="searchbar">
   <input id="placeInput" value="เกาะหลีเป๊ะ จังหวัดสตูล" placeholder="ค้นหาสถานที่ท่องเที่ยว เช่น เกาะหลีเป๊ะ ภูเก็ต เชียงใหม่" aria-label="ค้นหาสถานที่">
   <button class="search" onclick="searchPlace()">⌕ ค้นหา</button><button class="loc" onclick="useMyLocation()">⌖ ตำแหน่งฉัน</button>
@@ -63,7 +98,10 @@ body{font-size:16px}button{font-size:15px}.brand{font-size:20px}.brand small{fon
   <div class="chartbox"><canvas id="weatherChart"></canvas></div>
  </section>
  <div class="recommend"><b>💡 คำแนะนำเพื่อวางแผนท่องเที่ยว</b><br><span id="tipText">กำลังประเมินจากข้อมูลพยากรณ์...</span><br><span class="source">คะแนนเป็นเกณฑ์แนะนำเบื้องต้นที่คำนวณจากฝนและลม ไม่ใช่ประกาศเตือนภัยหรือการรับรองความปลอดภัยในการเดินเรือ โปรดตรวจสอบประกาศจากหน่วยงานทางการก่อนทำกิจกรรมทางทะเล</span></div>
- <div class="footer">ไปไหนดี (PAI NAI DEE) · ข้อมูลอากาศ: Open-Meteo · แผนที่: © OpenStreetMap contributors · แผนที่อากาศ: Windy<br>Open-Meteo data licensed under CC BY 4.0 · แผนที่ OSM อยู่ภายใต้นโยบายการใช้งานของผู้ให้บริการ</div>
+   <div class="dashboard-footer">ข้อมูลอากาศ: Open-Meteo · แผนที่: © OpenStreetMap contributors · แผนที่อากาศ: Windy</div>
+   </div>
+  </section>
+ </div>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
